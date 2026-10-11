@@ -45,7 +45,7 @@ jobs:
             echo "name=心动的信号第9季" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Update and validate pages
+      - name: Update pages
         env:
           TV2HTML_DIR: ${{ github.workspace }}/tv2html
         run: bash scripts/update_videos.sh --show "${{ steps.show.outputs.name }}"
@@ -54,7 +54,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html videos
+          git add index.html videos playlists
           if git diff --cached --quiet; then
             echo "No changes"
           else
