@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset=utf-8 />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>玉簟秋</title>
+    <link rel="stylesheet" href="../assets/player/video.css?v=6">
+</head>
+
+<body>
+    <main class="watch-page">
+        <div id="player-toolbar" class="episode-toolbar">
+            <div class="episode-picker">
+                <label for="video-select">选集</label>
+                <select id="video-select" aria-label="选择剧集">
+                </select>
+            </div>
+        </div>
+        <div class="video-container">
+            <video id="my-video" controls playsinline preload="auto">
+            </video>
+        </div>
+    </main>
+    <script>
+
+        var sources = [
+            {"src": "https://vid.dbokutv.com/20261012/ppotb62-S71lT2yliZApDBSvkYzBsrmD3fpCJ4nBtfsRsGlR7XgBNbaSIqmCIqmCJWsD313CZKkRN0q/chunklist.m3u8", "title": "玉簟秋 第1集"},
+            {"src": "https://vid.dbokutv.com/20261012/ppotb62-S71lT2yliZApDBSvkYzBsrmD3fpCJ4nBsrsRsGlR7XgBNbaSIqmCYqmCJ8pD4L5HZCkRN0q/chunklist.m3u8", "title": "玉簟秋 第2集"},
+            {"src": "https://vid.dbokutv.com/20261012/ppotb62-S71lT2yliZApDBSvkYzBsrmD3fpCJ4nBsHaTcyo5xOy6ejUMHnBJ0pBJ0oC4KqDqKqEIvjS34/chunklist.m3u8", "title": "玉簟秋 第3集"},
+            {"src": "https://vid.dbokutv.com/20261012/ppotb62-S71lT2yliZApDBSvkYzBsrmD3fpCJ4nBsbsRsGlR7XgBNbaSIqmD2qmCpGmGZP3E44kRN0q/chunklist.m3u8", "title": "玉簟秋 第4集"},
+            {"src": "https://vid.dbokutv.com/20261013/ppotb62-S71lT2yliZApDBSvkYzBsrmD3fpCJ4nBt9sRsGlR7XgBNbaSIqmDIqmC494CqGoH30kRN0q/chunklist.m3u8", "title": "玉簟秋 第5集"},
+            {"src": "https://vid.dbokutv.com/20261013/ppotb62-S71lT2yliZApDBSvkYzBsrmD3fpCJ4nBtHsRsGlR7XgBNbaSIqmDYqmC4KsGZ95GJSkRN0q/chunklist.m3u8", "title": "玉簟秋 第6集"},
+            {"src": "https://vid.dbokutv.com/20261014/ppotb62-S71lT2yliZApDBSvkYzBsrmD3fpCJ4nBsvsRsGlR7XgBNbaSIqmDoqmC3OoGKOmCqKkRN0q/chunklist.m3u8", "title": "玉簟秋 第7集"},
+            {"src": "https://vid.dbokutv.com/20261014/ppotb62-S71lT2yliZApDBSvkYzBsrmD3fpCJ4nBtXsRsGlR7XgBNbaSIqmE2qmCJWnDK8nHa4kRN0q/chunklist.m3u8", "title": "玉簟秋 第8集"},
+            {"src": "https://vid.dbokutv.com/20261015/ppotb62-S71lT2yliZApDBSvkYzBsrmD3fpCJ4nBtPsRsGlR7XgBNbaSIqmEIqmCp91DJ0uGZOkRN0q/chunklist.m3u8", "title": "玉簟秋 第9集"},
+            {"src": "https://vid.dbokutv.com/20261015/ppotb62-S71lT2yliZApDBSvkYzBsrmD3fpCJ4nBsjsRsGlR7XgBNbaSIqnC2qmCZT5C314D4CkRN0q/chunklist.m3u8", "title": "玉簟秋 第10集"},
+            {"src": "https://vid.dbokutv.com/20261016/ppotb62-S71lT2yliZApDBSvkYzBsrmD3fpCJ4nBsXsRsGlR7XgBNbaSIqnCIqmCpWqCJX4C3SkRN0q/chunklist.m3u8", "title": "玉簟秋 第11集"},
+            {"src": "https://vid.dbokutv.com/20261016/ppotb62-S71lT2yliZApDBSvkYzBsrmD3fpCJ4nBtLsRsGlR7XgBNbaSIqnCYqmCpb3GZP3HJ8kRN0q/chunklist.m3u8", "title": "玉簟秋 第12集"}
+        ];
+    </script>
+    <script src="../assets/player/player.js?v=12"></script>
+</body>
+</html>
