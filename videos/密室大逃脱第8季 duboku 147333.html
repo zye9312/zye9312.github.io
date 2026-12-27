@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset=utf-8 />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>密室大逃脱第8季</title>
+    <link rel="stylesheet" href="../assets/player/video.css?v=6">
+</head>
+
+<body>
+    <main class="watch-page">
+        <div id="player-toolbar" class="episode-toolbar">
+            <div class="episode-picker">
+                <label for="video-select">选集</label>
+                <select id="video-select" aria-label="选择剧集">
+                </select>
+            </div>
+        </div>
+        <div class="video-container">
+            <video id="my-video" controls playsinline preload="auto">
+            </video>
+        </div>
+    </main>
+    <script>
+
+        var sources = [
+            {"src": "https://vid.dbokutv.com/20260708/ppotb62-S71lT2yliZApDBSvkYzBsrmD3fpCJ4nBsHaTcyo5xqyIrjSsHqT6GuQYqoC38sC3SmE6DnQcXpBJ0oGJH6Dq4tC2vjS34/chunklist.m3u8", "title": "密室大逃脱第8季 20260708(超前聚会上)"},
+            {"src": "https://vid.dbokutv.com/20260708/ppotb62-S71lT2yliZApDBSvkYzBsrmD3fpCJ4nBsHeTcyo5xqyIrjSsHqT6GuQYqoC38sC3SmE6DnQcXuBJ0nDqCoDqP5DovjS34/chunklist.m3u8", "title": "密室大逃脱第8季 20260708(超前聚会下)"},
+            {"src": "https://vid.dbokutv.com/20260721/ppotb62-S71lT2yliZApDBSvkYzBsrmD3fpCJ4nBsyxDx8NlJoMjhcoEZeo73KMcHWP6nWRcHYnkB6o5fWOd9iYd1aPeXSsk1K/chunklist.m3u8", "title": "密室大逃脱第8季 20260721(超前彩蛋)"},
+            {"src": "https://vid.dbokutv.com/20260722/ppotb62-S71lT2yliZApDBSvkYzBsrmD3fpCJ4nBtHsRsGlUdajRNDaT7HaE6ejCZ0oDZ0tCZ9aCN5pBJ0oDq4oH3P1DIvjS34/chunklist.m3u8", "title": "密室大逃脱第8季 20260722(第1期上)"},
+            {"src": "https://vid.dbokutv.com/20260722/ppotb62-S71lT2yliZApDBSvkYzBsrmD3fpCJ4nBtLsRsGlUdajRNDaT7HaE6ejCZ0oDZ0tCZ9aCN5uBJ0nDZD6CZ0pHIvjS34/chunklist.m3u8", "title": "密室大逃脱第8季 20260722(第1期下)"},
+            {"src": "https://vid.dbokutv.com/20260724/ppotb62-S71lT2yliZApDBSvkYzBsrmD3fpCJ4nBsTsRsGlUdajRNDaT7HaE6ejCZ0oDZ0tCZHGR7LpOYqmCZ8uCa8uGaCkRN0q/chunklist.m3u8", "title": "密室大逃脱第8季 20260724(Plus版)"},
+            {"src": "https://vid.dbokutv.com/20260728/ppotb62-S71lT2yliZApDBSvkYzBsrmD3fpCJ4nBtTsRsGlUdajRNDaT7HaE6ejCZ0oDZ0tCZXZSMDaBJ0mGZ4pEKGsDYvjS34/chunklist.m3u8", "title": "密室大逃脱第8季 20260728(超前彩蛋)"},
+            {"src": "https://vid.dbokutv.com/20260729/ppotb62-S71lT2yliZApDBSvkYzBsrmD3fpCJ4nBtPsRsGlUdajRNDaT7HaE6ejCZ0oDZ0tCZbaCd5pBJ0nD48sDqGsCIvjS34/chunklist.m3u8", "title": "密室大逃脱第8季 20260729(第2期上)"},
+            {"src": "https://vid.dbokutv.com/20260729/ppotb62-S71lT2yliZApDBSvkYzBsrmD3fpCJ4nBsHcTcyo5xqyIrjSsHqT6GuQYqoC38sC3SoEMGoSNWjC38uGp0nGKCvBcrmD0/chunklist.m3u8", "title": "密室大逃脱第8季 20260729(第2期下)"},
+            {"src": "https://vid.dbokutv.com/20260731/ppotb62-S71lT2yliZApDBSvkYzBsrmD3fpCJ4nBsnsRsGlUdajRNDaT7HaE6ejCZ0oDZ0tCp5GR7LpOYqmCJ0mGJL5H3SkRN0q/chunklist.m3u8", "title": "密室大逃脱第8季 20260731(Plus版)"},
+            {"src": "https://vid.dbokutv.com/20260804/ppotb62-S71lT2yliZApDBSvkYzBsrmD3fpCJ4nBsHbTcyo5xqyIrjSsHqT6GuQYqoC38sC3WmD6DnOsGjC3CnCJOsC30qBcrmD0/chunklist.m3u8", "title": "密室大逃脱第8季 20260804(超前彩蛋)"},
+            {"src": "https://vid.dbokutv.com/20260805/ppotb62-S71lT2yliZApDBSvkYzBsrmD3fpCJ4nBtLsRsGlUdajRNDaT7HaE6ejCZ0oDZ0uC3LaCt5pBJ0pDZanHaOqD2vjS34/chunklist.m3u8", "title": "密室大逃脱第8季 20260805(第3期上)"},
+            {"src": "https://vid.dbokutv.com/20260805/ppotb62-S71lT2yliZApDBSvkYzBsrmD3fpCJ4nBtPsRsGlUdajRNDaT7HaE6ejCZ0oDZ0uC3LaCt5uBJ0nD4D6E356CIvjS34/chunklist.m3u8", "title": "密室大逃脱第8季 20260805(第3期下)"},
+            {"src": "https://vid.dbokutv.com/20260807/ppotb62-S71lT2yliZApDBSvkYzBsrmD3fpCJ4nBsHaTcyo5xqyIrjSsHqT6GuQYqoC38sC3WmDr1iTNDYBJ0oDKKoDK4uCIvjS34/chunklist.m3u8", "title": "密室大逃脱第8季 20260807(Plus版)"},
+            {"src": "https://vid.dbokutv.com/20260811/ppotb62-S71lT2yliZApDBSvkYzBsrmD3fpCJ4nBtbsRsGlUdajRNDaT7HaE6ejCZ0oDZ0uCJ5ZSMDaBJ0oGaCqCJasCYvjS34/chunklist.m3u8", "title": "密室大逃脱第8季 20260811(超前彩蛋)"},
+            {"src": "https://vid.dbokutv.com/20260812/ppotb62-S71lT2yliZApDBSvkYzBsrmD3fpCJ4nBtbsRsGlUdajRNDaT7HaE6ejCZ0oDZ0uCJ9aD75pBJ0pCp0sEK8sGovjS34/chunklist.m3u8", "title": "密室大逃脱第8季 20260812(第4期上)"},
+            {"src": "https://vid.dbokutv.com/20260812/ppotb62-S71lT2yliZApDBSvkYzBsrmD3fpCJ4nBtHsRsGlUdajRNDaT7HaE6ejCZ0oDZ0uCJ9aD75uBJ0pC4D1DZD2GYvjS34/chunklist.m3u8", "title": "密室大逃脱第8季 20260812(第4期下)"},
+            {"src": "https://vid.dbokutv.com/20260814/ppotb62-S71lT2yliZApDBSvkYzBsrmD3fpCJ4nBsHfTcyo5xqyIrjSsHqT6GuQYqoC38sC3WnD51iTNDYBJ0oD48vHJ4oH2vjS34/chunklist.m3u8", "title": "密室大逃脱第8季 20260814(Plus版)"},
+            {"src": "https://vid.dbokutv.com/20260818/ppotb62-S71lT2yliZApDBSvkYzBsrmD3fpCJ4nBtXsRsGlUdajRNDaT7HaE6ejCZ0oDZ0uCJXZSMDaBJ0oGpGnCJP4C2vjS34/chunklist.m3u8", "title": "密室大逃脱第8季 20260818(超前彩蛋)"},
+            {"src": "https://vid.dbokutv.com/20260819/ppotb62-S71lT2yliZApDBSvkYzBsrmD3fpCJ4nBsTsRsGlUdajRNDaT7HaE6ejCZ0oDZ0uCJbaDN5pBJ0mHaGoCJSoH2vjS34/chunklist.m3u8", "title": "密室大逃脱第8季 20260819(第5期上)"},
+            {"src": "https://vid.dbokutv.com/20260819/ppotb62-S71lT2yliZApDBSvkYzBsrmD3fpCJ4nBsHsRsGlUdajRNDaT7HaE6ejCZ0oDZ0uCJbaDN5uBJ0oGJ52CaCmCovjS34/chunklist.m3u8", "title": "密室大逃脱第8季 20260819(第5期下)"},
+            {"src": "https://vid.dbokutv.com/20260821/ppotb62-S71lT2yliZApDBSvkYzBsrmD3fpCJ4nBsrsRsGlUdajRNDaT7HaE6ejCZ0oDZ0uCZ5GR7LpOYqmCpGmH3D2HZCkRN0q/chunklist.m3u8", "title": "密室大逃脱第8季 20260821(Plus版)"},
+            {"src": "https://vid.dbokutv.com/20260825/ppotb62-S71lT2yliZApDBSvkYzBsrmD3fpCJ4nBtfsRsGlUdajRNDaT7HaE6ejCZ0oDZ0uCZLZSMDaBJ0mGpWvGpX1DovjS34/chunklist.m3u8", "title": "密室大逃脱第8季 20260825(超前彩蛋)"},
+            {"src": "https://vid.dbokutv.com/20260826/ppotb62-S71lT2yliZApDBSvkYzBsrmD3fpCJ4nBtLsRsGlUdajRNDaT7HaE6ejCZ0oDZ0uCZPaDd5pBJ0nH4L3H3b3D2vjS34/chunklist.m3u8", "title": "密室大逃脱第8季 20260826(第6期上)"},
+            {"src": "https://vid.dbokutv.com/20260826/ppotb62-S71lT2yliZApDBSvkYzBsrmD3fpCJ4nBtTsRsGlUdajRNDaT7HaE6ejCZ0oDZ0uCZPaDd5uBJ0nDqL6C3b6DovjS34/chunklist.m3u8", "title": "密室大逃脱第8季 20260826(第6期下)"},
+            {"src": "https://vid.dbokutv.com/20260828/ppotb62-S71lT2yliZApDBSvkYzBsrmD3fpCJ4nBsfsRsGlUdajRNDaT7HaE6ejCZ0oDZ0uCZXGR7LpOYqmCaP4DJGqDKKkRN0q/chunklist.m3u8", "title": "密室大逃脱第8季 20260828(Plus版)"},
+            {"src": "https://vid.dbokutv.com/20260901/ppotb62-S71lT2yliZApDBSvkYzBsrmD3fpCJ4nBtHsRsGlUdajRNDaT7HaE6ejCZ0oDZ0vC35ZSMDaBJ0mHZ54D3T4E2vjS34/chunklist.m3u8", "title": "密室大逃脱第8季 20260901(超前彩蛋)"},
+            {"src": "https://vid.dbokutv.com/20260902/ppotb62-S71lT2yliZApDBSvkYzBsrmD3fpCJ4nBtHsRsGlUdajRNDaT7HaE6ejCZ0oDZ0vC39aDt5pBJ0pE4GpGK93C2vjS34/chunklist.m3u8", "title": "密室大逃脱第8季 20260902(第7期上)"},
+            {"src": "https://vid.dbokutv.com/20260902/ppotb62-S71lT2yliZApDBSvkYzBsrmD3fpCJ4nBsHeTcyo5xqyIrjSsHqT6GuQYqoC38sC3amCcGtSNWjC396CpD6H3H3BcrmD0/chunklist.m3u8", "title": "密室大逃脱第8季 20260902(第7期下)"},
+            {"src": "https://vid.dbokutv.com/20260904/ppotb62-S71lT2yliZApDBSvkYzBsrmD3fpCJ4nBsyxDx8NlJoMjhcoEZeo73KMcHWP6nWSc1eeDZgviHQO6A4SeIAX71cNDhWQ0/chunklist.m3u8", "title": "密室大逃脱第8季 20260904(Plus版)"},
+            {"src": "https://vid.dbokutv.com/20260908/ppotb62-S71lT2yliZApDBSvkYzBsrmD3fpCJ4nBsHbTcyo5xqyIrjSsHqT6GuQYqoC38sC3amE6DnOsGjC3CvDqCnGZ12BcrmD0/chunklist.m3u8", "title": "密室大逃脱第8季 20260908(超前彩蛋)"},
+            {"src": "https://vid.dbokutv.com/20260909/ppotb62-S71lT2yliZApDBSvkYzBsrmD3fpCJ4nBsPsRsGlUdajRNDaT7HaE6ejCZ0oDZ0vC3baE75pBJ0mH316H3OtDYvjS34/chunklist.m3u8", "title": "密室大逃脱第8季 20260909(第8期上)"},
+            {"src": "https://vid.dbokutv.com/20260909/ppotb62-S71lT2yliZApDBSvkYzBsrmD3fpCJ4nBtTsRsGlUdajRNDaT7HaE6ejCZ0oDZ0vC3baE75uBJ0mGaH3GpaqE2vjS34/chunklist.m3u8", "title": "密室大逃脱第8季 20260909(第8期下)"},
+            {"src": "https://vid.dbokutv.com/20260911/ppotb62-S71lT2yliZApDBSvkYzBsrmD3fpCJ4nBsrsRsGlUdajRNDaT7HaE6ejCZ0oDZ0vCJ5GR7LpOYqmCJL2CZOqHaCkRN0q/chunklist.m3u8", "title": "密室大逃脱第8季 20260911(Plus版)"},
+            {"src": "https://vid.dbokutv.com/20260915/ppotb62-S71lT2yliZApDBSvkYzBsrmD3fpCJ4nBsHfTcyo5xqyIrjSsHqT6GuQYqoC38sC3anDMDnOsGjC3CoE3T4HZ0sBcrmD0/chunklist.m3u8", "title": "密室大逃脱第8季 20260915(超前彩蛋)"},
+            {"src": "https://vid.dbokutv.com/20260916/ppotb62-S71lT2yliZApDBSvkYzBsrmD3fpCJ4nBsnsRsGlUdajRNDaT7HaE6ejCZ0oDZ0vCJPaEN5pBJ0mE3L6E30rCIvjS34/chunklist.m3u8", "title": "密室大逃脱第8季 20260916(第9期上)"},
+            {"src": "https://vid.dbokutv.com/20260916/ppotb62-S71lT2yliZApDBSvkYzBsrmD3fpCJ4nBsnsRsGlUdajRNDaT7HaE6ejCZ0oDZ0vCJPaEN5uBJ0pEJ0pCa56HIvjS34/chunklist.m3u8", "title": "密室大逃脱第8季 20260916(第9期下)"},
+            {"src": "https://vid.dbokutv.com/20260918/ppotb62-S71lT2yliZApDBSvkYzBsrmD3fpCJ4nBsHcTcyo5xqyIrjSsHqT6GuQYqoC38sC3anE51iTNDYBJ0oCa4tE3D4E2vjS34/chunklist.m3u8", "title": "密室大逃脱第8季 20260918(Plus版)"},
+            {"src": "https://vid.dbokutv.com/20260922/ppotb62-S71lT2yliZApDBSvkYzBsrmD3fpCJ4nBtPsRsGlUdajRNDaT7HaE6ejCZ0oDZ0vCZ9ZSMDaBJ0oHZ91DJWoGovjS34/chunklist.m3u8", "title": "密室大逃脱第8季 20260922(超前彩蛋)"},
+            {"src": "https://vid.dbokutv.com/20260923/ppotb62-S71lT2yliZApDBSvkYzBsrmD3fpCJ4nBsPsRsGlUdajRNDaT7HaE6ejCZ0oDZ0vCZDaCJ1nSoqmC4KmC456HZKkRN0q/chunklist.m3u8", "title": "密室大逃脱第8季 20260923(第10期上)"},
+            {"src": "https://vid.dbokutv.com/20260923/ppotb62-S71lT2yliZApDBSvkYzBsrmD3fpCJ4nBtbsRsGlUdajRNDaT7HaE6ejCZ0oDZ0vCZDaCJ1nU2qmC3StE3asHJCkRN0q/chunklist.m3u8", "title": "密室大逃脱第8季 20260923(第10期下)"},
+            {"src": "https://vid.dbokutv.com/20260925/ppotb62-S71lT2yliZApDBSvkYzBsrmD3fpCJ4nBsvsRsGlUdajRNDaT7HaE6ejCZ0oDZ0vCZLGR7LpOYqmCa52GJ8uDZ0kRN0q/chunklist.m3u8", "title": "密室大逃脱第8季 20260925(Plus版)"},
+            {"src": "https://vid.dbokutv.com/20260929/ppotb62-S71lT2yliZApDBSvkYzBsrmD3fpCJ4nBt5sRsGlUdajRNDaT7HaE6ejCZ0oDZ0vCZbZSMDaBJ0oC4GpGJ0vCYvjS34/chunklist.m3u8", "title": "密室大逃脱第8季 20260929(超前彩蛋)"},
+            {"src": "https://vid.dbokutv.com/20260930/ppotb62-S71lT2yliZApDBSvkYzBsrmD3fpCJ4nBsyxDx8NlJoMjhcoEZeo73KMcHWP6nWScPWo69YukPQO69kQ626Y8PkNDhWQ0/chunklist.m3u8", "title": "密室大逃脱第8季 20260930(第11期上)"},
+            {"src": "https://vid.dbokutv.com/20260930/ppotb62-S71lT2yliZApDBSvkYzBsrmD3fpCJ4nBtHsRsGlUdajRNDaT7HaE6ejCZ0oDZ0vCp1aCJ5nU2qmCpOoCZ4oH4OkRN0q/chunklist.m3u8", "title": "密室大逃脱第8季 20260930(第11期下)"},
+            {"src": "https://vid.dbokutv.com/20261002/ppotb62-S71lT2yliZApDBSvkYzBsrmD3fpCJ4nBsfsRsGlUdajRNDaT7HaE6ejCZ0oDZ4mC39GR7LpOYqmCJX5C3CuD4CkRN0q/chunklist.m3u8", "title": "密室大逃脱第8季 20261002(Plus版)"},
+            {"src": "https://vid.dbokutv.com/20261006/ppotb62-S71lT2yliZApDBSvkYzBsrmD3fpCJ4nBtPsRsGlUdajRNDaT7HaE6ejCZ0oDZ4mC3PZSMDaBJ0mGpH2HJD4CIvjS34/chunklist.m3u8", "title": "密室大逃脱第8季 20261006(超前彩蛋)"},
+            {"src": "https://vid.dbokutv.com/20261007/ppotb62-S71lT2yliZApDBSvkYzBsrmD3fpCJ4nBsyxDx8NlJoMjhcoEZeo73KMcHWP6nYO61ko69aukPQO6HgRcg4S89cNDhWQ0/chunklist.m3u8", "title": "密室大逃脱第8季 20261007(第12期上)"},
+            {"src": "https://vid.dbokutv.com/20261008/ppotb62-S71lT2yliZApDBSvkYzBsrmD3fpCJ4nBsHkTcyo5xqyIrjSsHqT6GuQYqoC38sCJ0mDsGnCd5uBJ0nHJanCJ56HJKrEIvjS34/chunklist.m3u8", "title": "密室大逃脱第8季 20261007(第12期下)"},
+            {"src": "https://vid.dbokutv.com/20261009/ppotb62-S71lT2yliZApDBSvkYzBsrmD3fpCJ4nBsXsRsGlUdajRNDaT7HaE6ejCZ0oDZ4mC3bGR7LpOYqmCpSqE3SuCp4kRN0q/chunklist.m3u8", "title": "密室大逃脱第8季 20261009(Plus版)"},
+            {"src": "https://vid.dbokutv.com/20261014/ppotb62-S71lT2yliZApDBSvkYzBsrmD3fpCJ4nBsHeTcyo5xqyIrjSsHqT6GuQYqoC38sCJ0nD7DdUIqmC3P5GZX1GZKkRN0q/chunklist.m3u8", "title": "密室大逃脱第8季 20261014(收官宴)"}
+        ];
+    </script>
+    <script src="../assets/player/player.js?v=12"></script>
+</body>
+</html>
